@@ -8,7 +8,7 @@ libkeepalive:
 		-Wconversion -Wshadow \
 		-Wpointer-arith -Wcast-qual \
 		-Wstrict-prototypes -Wmissing-prototypes \
-		-o $@.so keepalive.c $@.c -ldl \
+		-o $@.so keepalive.c $@.c -ldl -pthread \
 		-Wl,-z,relro,-z,now -Wl,-z,noexecstack
 
 libkeepalive_listen:
@@ -17,7 +17,7 @@ libkeepalive_listen:
 		-Wconversion -Wshadow \
 		-Wpointer-arith -Wcast-qual \
 		-Wstrict-prototypes -Wmissing-prototypes \
-		-o $@.so keepalive.c $@.c -ldl \
+		-o $@.so keepalive.c $@.c -ldl -pthread \
 		-Wl,-z,relro,-z,now -Wl,-z,noexecstack
 
 libkeepalive_socket:
@@ -26,7 +26,7 @@ libkeepalive_socket:
 		-Wconversion -Wshadow \
 		-Wpointer-arith -Wcast-qual \
 		-Wstrict-prototypes -Wmissing-prototypes \
-		-o $@.so keepalive.c $@.c -ldl \
+		-o $@.so keepalive.c $@.c -ldl -pthread \
 		-Wl,-z,relro,-z,now -Wl,-z,noexecstack
 
 clean:

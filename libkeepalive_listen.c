@@ -15,6 +15,7 @@
 #include <arpa/inet.h>
 #include <dlfcn.h>
 #include <errno.h>
+#include <pthread.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,15 +23,15 @@
 
 #include "keepalive.h"
 
-void _init(void);
 static int (*sys_listen)(int sockfd, int backlog);
 #pragma GCC diagnostic ignored "-Wpedantic"
 int __attribute__((visibility("default"))) listen(int sockfd, int backlog);
 #pragma GCC diagnostic warning "-Wpedantic"
 
 static keepalive_t opt = {0};
+static pthread_once_t ka_once = PTHREAD_ONCE_INIT;
 
-void _init(void) {
+static void ka_setup(void) {
   const char *err;
 
   char *env_debug;
@@ -82,6 +83,7 @@ void _init(void) {
     opt.tcp_user_timeout =
         (opt.tcp_keepidle + opt.tcp_keepintvl * opt.tcp_keepcnt) * 1000;
 
+  (void)dlerror();
 #pragma GCC diagnostic ignored "-Wpedantic"
   sys_listen = dlsym(RTLD_NEXT, "listen");
 #pragma GCC diagnostic warning "-Wpedantic"
@@ -91,8 +93,21 @@ void _init(void) {
     (void)fprintf(stderr, "libkeepalive:dlsym (listen): %s\n", err);
 }
 
+/* Normal initialization at load time (runs as a DT_INIT_ARRAY entry). */
+static void __attribute__((constructor)) ka_constructor(void) {
+  (void)pthread_once(&ka_once, ka_setup);
+}
+
 int listen(int sockfd, int backlog) {
   int oerrno = errno;
+
+  /* May be called before ka_constructor() has run. */
+  (void)pthread_once(&ka_once, ka_setup);
+
+  if (sys_listen == NULL) {
+    errno = ENOSYS;
+    return -1;
+  }
 
   (void)keepalive(sockfd, &opt);
   errno = oerrno;
