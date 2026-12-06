@@ -3,7 +3,7 @@
 all: libkeepalive libkeepalive_listen libkeepalive_socket
 
 libkeepalive:
-	$(CC) -Wall -Wextra -pedantic -D_GNU_SOURCE -nostartfiles -shared -fpic -fPIC \
+	$(CC) -Wall -Wextra -pedantic -D_GNU_SOURCE -shared -fpic -fPIC \
 		-fvisibility=hidden \
 		-Wconversion -Wshadow \
 		-Wpointer-arith -Wcast-qual \
@@ -12,7 +12,7 @@ libkeepalive:
 		-Wl,-z,relro,-z,now -Wl,-z,noexecstack
 
 libkeepalive_listen:
-	$(CC) -Wall -Wextra -pedantic -D_GNU_SOURCE -nostartfiles -shared -fpic -fPIC \
+	$(CC) -Wall -Wextra -pedantic -D_GNU_SOURCE -shared -fpic -fPIC \
 		-fvisibility=hidden \
 		-Wconversion -Wshadow \
 		-Wpointer-arith -Wcast-qual \
@@ -21,7 +21,7 @@ libkeepalive_listen:
 		-Wl,-z,relro,-z,now -Wl,-z,noexecstack
 
 libkeepalive_socket:
-	$(CC) -Wall -Wextra -pedantic -D_GNU_SOURCE -nostartfiles -shared -fpic -fPIC \
+	$(CC) -Wall -Wextra -pedantic -D_GNU_SOURCE -shared -fpic -fPIC \
 		-fvisibility=hidden \
 		-Wconversion -Wshadow \
 		-Wpointer-arith -Wcast-qual \
