@@ -109,6 +109,7 @@ static void __attribute__((constructor)) ka_constructor(void) {
 
 int socket(int domain, int type, int protocol) {
   int fd;
+  int oerrno = errno;
 
   /* May be called before ka_constructor() has run. */
   (void)pthread_once(&ka_once, ka_setup);
@@ -134,7 +135,7 @@ int socket(int domain, int type, int protocol) {
   }
 
   (void)keepalive(fd, &opt);
-  errno = 0;
+  errno = oerrno;
 
   return fd;
 }
