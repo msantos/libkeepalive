@@ -28,8 +28,8 @@
 
 static int (*sys_socket)(int domain, int type, int protocol);
 #pragma GCC diagnostic ignored "-Wpedantic"
-int __attribute__((visibility("default")))
-socket(int domain, int type, int protocol);
+int __attribute__((visibility("default"))) socket(int domain, int type,
+                                                  int protocol);
 #pragma GCC diagnostic warning "-Wpedantic"
 
 static keepalive_t opt = {0};
