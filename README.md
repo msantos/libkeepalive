@@ -22,25 +22,27 @@ libkeepalive: set TCP keepalives options
 
 libkeepalive is a small library for setting various socket options
 required for enabling TCP keepalives. Inspired by:
-
 * https://blog.cloudflare.com/when-tcp-sockets-refuse-to-die/
-
 * http://codearcana.com/posts/2015/08/28/tcp-keepalive-is-a-lie.html
-
 * https://tech.instacart.com/the-vanishing-thread-and-postgresql-tcp-connection-parameters-93afc0e1208c
 
-`libkeepalive` works by intercepting calls to `connect(2)` using
-`LD_PRELOAD`. Before `connect(2)`ing, `setsockopt(2)` is called using
+`libkeepalive` works by intercepting calls to
+[`connect(2)`](https://man.iscode.ca/connect.2) using
+`LD_PRELOAD`. Before [`connect(2)`](https://man.iscode.ca/connect.2)ing,
+[`setsockopt(2)`](https://man.iscode.ca/setsockopt.2) is called using
 the configured socket options.
 
-`libkeepalive_listen` works by intercepting calls to `listen(2)`
-using `LD_PRELOAD`. Socket options are set when the application calls
-`listen(2)`. Socket options for `accept`(2)'ed fd's are inherited from
+`libkeepalive_listen` works by intercepting calls to
+[`listen(2)`](https://man.iscode.ca/listen.2) using
+`LD_PRELOAD`. Socket options are set when the application calls
+[`listen(2)`](https://man.iscode.ca/listen.2). Socket options for
+[`accept(2)`](https://man.iscode.ca/accept.2)'ed fd's are inherited from
 the listener socket.
 
-`libkeepalive_socket` intercepts calls to `socket(2)` using
+`libkeepalive_socket` intercepts calls to
+[`socket(2)`](https://man.iscode.ca/socket.2) using
 `LD_PRELOAD`. Socket options are set after the application calls
-`socket(2)`.
+[`socket(2)`](https://man.iscode.ca/socket.2).
 
 libkeepalive requires the program to be dynamically linked and will
 not work with statically linked programs or programs that directly
@@ -48,9 +50,11 @@ make syscalls.
 
 libkeepalive is a small LD_PRELOAD library to enable TCP keepalives and
 TCP_USER_TIMEOUT on any sockets opened by dynamically linked applications,
-either outbound (connect(2), using libkeepalive.so), inbound (listen(2),
-using libkeepalive_listen.so) or any INET/INET6 socket (socket(2),
-using libkeepalive_socket.so).
+either outbound ([connect(2)](https://man.iscode.ca/connect.2), using
+libkeepalive.so), inbound ([listen(2)](https://man.iscode.ca/listen.2),
+using libkeepalive_listen.so) or any INET/INET6 socket
+([socket(2)](https://man.iscode.ca/socket.2), using
+libkeepalive_socket.so).
 
 The typical situation is that a long lasting connection is established
 across some network boundary. The connection is idle and some intermediary
