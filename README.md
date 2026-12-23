@@ -79,26 +79,26 @@ Setting options to 0 will use the system default.
 LIBKEEPALIVE_DEBUG=1
 ```
 
-`TCP_KEEPIDLE`
+[`TCP_KEEPIDLE`](https://man.iscode.ca/tcp.7#tcp_keepidle)
 : The number of seconds a connection is idle before TCP keepalives are sent
 (default: 15).
 
-`TCP_KEEPCNT`
+[`TCP_KEEPCNT`](https://man.iscode.ca/tcp.7#tcp_keepcnt)
 : If the peer does not respond, the number of keepalives sent before
 terminating the connection. Note: see `tcp`(7) for interaction of
 `TCP_KEEPCNT` with `TCP_USER_TIMEOUT` (default: 9).
 
-`TCP_KEEPINTVL`
+[`TCP_KEEPINTVL`](https://man.iscode.ca/tcp.7#tcp_keepintvl)
 : Configures the interval in seconds a keepalive is retried if the peer
 is not responding (default: 15).
 
-`TCP_MAXSEG`
+[`TCP_MAXSEG`](https://man.iscode.ca/tcp.7#tcp_maxseg)
 : Sets the maximum segment size (MSS) for outgoing packets.
 
-`TCP_WINDOW_CLAMP`
+[`TCP_WINDOW_CLAMP`](https://man.iscode.ca/tcp.7#tcp_window_clamp)
 : Limits the advertised window.
 
-`TCP_USER_TIMEOUT`
+[`TCP_USER_TIMEOUT`](https://man.iscode.ca/tcp.7#tcp_user_timeout)
 : Number in milliseconds before an inactive connection in ESTABLISHED
 state is terminated.
 
@@ -120,12 +120,12 @@ Possible values:
 
 ## libkeepalive, libkeepalive_socket
 
-`TCP_SYNCNT`
+[`TCP_SYNCNT`](https://man.iscode.ca/tcp.7#tcp_syncnt)
 : Number of SYN packets sent on `connect(2)` (default: 0 (system default))
 
 ## libkeepalive_listen, libkeepalive_socket
 
-`TCP_DEFER_ACCEPT`
+[`TCP_DEFER_ACCEPT`](https://man.iscode.ca/tcp.7#tcp_defer_accept)
 : Avoid waking up the server process until data is sent by the
 client. Number of seconds to wait (default: 0 (disabled))
 
