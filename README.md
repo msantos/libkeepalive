@@ -85,7 +85,7 @@ LIBKEEPALIVE_DEBUG=1
 
 [`TCP_KEEPCNT`](https://man.iscode.ca/tcp.7#tcp_keepcnt)
 : If the peer does not respond, the number of keepalives sent before
-terminating the connection. Note: see `tcp`(7) for interaction of
+terminating the connection. Note: see [`tcp(7)`](https://man.iscode.ca/tcp.7) for interaction of
 `TCP_KEEPCNT` with `TCP_USER_TIMEOUT` (default: 9).
 
 [`TCP_KEEPINTVL`](https://man.iscode.ca/tcp.7#tcp_keepintvl)
